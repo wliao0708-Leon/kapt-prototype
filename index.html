@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KAPT</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" aria-label="KAPT navigation">
+      <a class="brand" href="#" aria-label="KAPT home">KAPT</a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#" class="search-link">Search</a>
+        <a href="#" class="myplans-link">
+          Myplans
+          <span class="plan-count" hidden>0</span>
+        </a>
+        <div class="nav-menu">
+          <button
+            class="nav-menu-trigger has-menu"
+            type="button"
+            aria-expanded="false"
+            aria-controls="work-menu"
+          >
+            Work with us
+          </button>
+          <div class="nav-dropdown" id="work-menu" role="menu">
+            <a href="#" class="finance-link" role="menuitem">Finance</a>
+            <a href="#" class="my-loans-link" role="menuitem">My Loans</a>
+            <a href="#" class="list-business-link" role="menuitem">List my business</a>
+          </div>
+        </div>
+        <a class="wallet-button nav-wallet" href="#">Connect My Wallet</a>
+      </nav>
+
+      <button class="menu-button" type="button" aria-label="Open menu">
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title" data-scene="pilates">
+        <div class="photo-card photo-blue" data-slot="0" style="--i: 0">
+          <img src="assets/pilates-01.png" alt="" />
+        </div>
+        <div class="photo-card photo-red" data-slot="1" style="--i: 1">
+          <img src="assets/pilates-03.png" alt="" />
+        </div>
+        <div class="photo-card photo-green" data-slot="2" style="--i: 2">
+          <img src="assets/pilates-07.png" alt="" />
+        </div>
+        <div class="photo-card photo-dark" data-slot="3" style="--i: 3">
+          <img src="assets/pilates-05.png" alt="" />
+        </div>
+        <div class="photo-card photo-purple" data-slot="4" style="--i: 4">
+          <img src="assets/pilates-02.png" alt="" />
+        </div>
+        <div class="photo-card photo-studio" data-slot="5" style="--i: 5">
+          <img src="assets/pilates-06.png" alt="" />
+        </div>
+        <div class="photo-card photo-bottom-red" data-slot="6" style="--i: 6">
+          <img src="assets/pilates-04.png" alt="" />
+        </div>
+
+        <div class="hero-content">
+          <p class="eyebrow">One app for</p>
+          <h1 id="hero-title" class="hero-word" aria-live="polite">Pilates</h1>
+          <p class="hero-copy">
+            Book Hong Kong fitness and beauty services with prepaid plans
+            protected by smart-contract escrow.
+          </p>
+          <div class="hero-actions" aria-label="KAPT actions">
+            <a class="primary-cta wallet-button" href="#">Connect My Wallet</a>
+          </div>
+          <p class="fine-print">
+            Funds release per completed visit. Unused sessions stay refundable
+            through your connected wallet.
+          </p>
+        </div>
+      </section>
+
+      <section class="search-page" aria-label="Businesses in Hong Kong" hidden>
+        <div class="filter-bar">
+          <div class="filter-controls">
+            <div class="filter-menu" data-filter-menu="category">
+              <button class="filter-trigger" type="button" aria-expanded="false">
+                <span data-filter-label="category">All categories</span>
+              </button>
+              <div class="filter-panel category-panel">
+                <button class="category-option is-selected" type="button" data-category="all">
+                  <span>
+                    <strong>All categories</strong>
+                  </span>
+                  <span class="checkmark">✓</span>
+                </button>
+                <button class="category-option" type="button" data-category="fitness">
+                  <span>
+                    <strong>Fitness</strong>
+                    <small>Pilates, fitness, boxing, etc.</small>
+                  </span>
+                  <span class="checkmark">✓</span>
+                </button>
+                <button class="category-option" type="button" data-category="beauty">
+                  <span>
+                    <strong>Beauty</strong>
+                    <small>Beauty and haircut studios.</small>
+                  </span>
+                  <span class="checkmark">✓</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="filter-menu" data-filter-menu="activity">
+              <button class="filter-trigger" type="button" aria-expanded="false">
+                <span>Activities</span>
+              </button>
+              <div class="filter-panel checkbox-panel activity-panel"></div>
+            </div>
+
+            <div class="filter-menu" data-filter-menu="amenity">
+              <button class="filter-trigger" type="button" aria-expanded="false">
+                <span>Amenities</span>
+              </button>
+              <div class="filter-panel checkbox-panel amenities-panel"></div>
+            </div>
+
+            <div class="filter-menu" data-filter-menu="distance">
+              <button class="filter-trigger" type="button" aria-expanded="false">
+                <span data-filter-label="distance">Distance</span>
+              </button>
+              <div class="filter-panel radio-panel distance-panel"></div>
+            </div>
+          </div>
+          <strong class="search-heading">Businesses in Hong Kong</strong>
+        </div>
+
+        <div class="search-layout">
+          <div class="business-results" aria-live="polite"></div>
+          <aside class="hk-map" aria-label="Map of Hong Kong">
+            <svg class="hk-map-svg" viewBox="0 0 900 900" aria-hidden="true">
+              <rect class="map-water-bg" width="900" height="900" />
+              <path
+                class="map-land"
+                d="M92 65C176 22 291 28 388 59C478 88 528 66 604 82C708 104 801 170 848 258C884 326 879 393 838 443C795 496 728 501 660 478C596 456 542 459 485 491C420 528 355 540 286 509C218 478 172 421 128 352C84 282 38 190 92 65Z"
+              />
+              <path
+                class="map-land-dark"
+                d="M155 115C220 92 316 104 383 128C451 152 518 140 587 146C668 153 740 205 785 272C812 313 809 365 771 399C733 433 675 423 621 403C554 379 502 391 455 421C401 455 338 460 284 431C227 401 197 350 163 293C128 234 102 153 155 115Z"
+              />
+              <path
+                class="map-land"
+                d="M404 468C448 438 516 438 571 466C615 488 641 525 626 562C609 604 548 624 489 617C433 611 385 582 365 542C350 512 368 490 404 468Z"
+              />
+              <path
+                class="map-land-dark"
+                d="M430 490C466 472 516 474 552 493C583 509 599 534 586 558C572 584 532 596 493 591C456 587 424 568 412 542C402 520 410 502 430 490Z"
+              />
+              <path
+                class="map-waterway"
+                d="M0 590C130 558 250 538 370 529C497 520 611 524 735 552C795 565 848 580 900 602V690C807 660 716 640 615 633C498 625 389 642 276 670C177 693 87 706 0 711Z"
+              />
+              <path
+                class="map-island"
+                d="M360 650C444 612 550 613 663 647C733 668 795 697 864 703C876 704 888 705 900 705V827C835 835 769 821 700 789C610 747 525 718 431 736C351 751 292 807 224 838C164 865 88 862 0 835V730C120 721 238 704 360 650Z"
+              />
+              <path
+                class="map-island"
+                d="M112 692C165 657 241 666 279 711C313 752 287 805 226 826C164 848 93 820 70 770C56 738 75 715 112 692Z"
+              />
+              <path
+                class="map-island"
+                d="M622 785C674 756 743 765 779 804C812 840 787 884 728 897C672 910 604 886 584 844C572 819 590 799 622 785Z"
+              />
+              <path
+                class="map-island"
+                d="M334 808C371 790 418 797 439 827C459 855 438 886 397 892C357 898 314 879 303 847C296 829 309 818 334 808Z"
+              />
+              <g class="map-roads">
+                <path d="M130 188C244 225 366 236 492 217C611 200 715 214 817 273" />
+                <path d="M114 303C227 352 360 365 492 333C594 309 703 330 802 381" />
+                <path d="M380 515C456 525 534 527 621 548" />
+                <path d="M282 723C389 680 512 675 641 711C723 733 799 763 878 764" />
+                <path d="M238 765C319 722 405 705 503 711C602 716 710 746 831 815" />
+              </g>
+              <g class="map-streets">
+                <path d="M228 154L260 457" />
+                <path d="M363 123L314 505" />
+                <path d="M489 103L476 492" />
+                <path d="M629 143L572 475" />
+                <path d="M246 246L776 300" />
+                <path d="M191 375L674 407" />
+                <path d="M470 462L520 620" />
+                <path d="M386 520L630 540" />
+                <path d="M448 598L362 798" />
+                <path d="M527 614L638 842" />
+                <path d="M196 716L247 817" />
+              </g>
+            </svg>
+            <div class="map-controls" aria-hidden="true">
+              <button type="button">+</button>
+              <button type="button">−</button>
+            </div>
+            <div class="map-label label-new-territories">New Territories</div>
+            <div class="map-label label-kowloon">Kowloon</div>
+            <div class="map-label label-central">Central</div>
+            <div class="map-label label-causeway">Causeway Bay</div>
+            <div class="map-label label-tsim">Tsim Sha Tsui</div>
+            <div class="harbour-label">Victoria Harbour</div>
+            <div class="map-marker marker-central">1</div>
+            <div class="map-marker marker-tsim">2</div>
+            <div class="map-marker marker-causeway">3</div>
+            <div class="map-marker marker-mongkok">4</div>
+            <div class="map-marker marker-quarry">5</div>
+            <div class="chat-bubble" aria-hidden="true">✦</div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="business-detail" aria-label="Business detail" hidden>
+        <button class="back-to-results" type="button">
+          <span aria-hidden="true">&larr;</span>
+          Back to results
+        </button>
+
+        <div class="detail-shell">
+          <div class="detail-main">
+            <img class="detail-hero-image" src="" alt="" />
+
+            <nav class="detail-tabs" aria-label="Business detail sections">
+              <a class="is-active" href="#detail-info">Info</a>
+              <a href="#detail-schedule">Schedule</a>
+              <a href="#detail-package">Package</a>
+              <a href="#detail-reviews">Reviews</a>
+            </nav>
+
+            <section id="detail-info" class="detail-info-section"></section>
+            <section id="detail-schedule" class="detail-schedule-section"></section>
+            <section id="detail-package" class="detail-package-section"></section>
+            <section id="detail-reviews" class="detail-reviews-section"></section>
+          </div>
+
+          <aside class="detail-side" aria-label="Business contact details">
+            <div class="detail-mini-map" aria-label="Business location map">
+              <div class="mini-map-pin"></div>
+              <span>Hong Kong</span>
+            </div>
+            <div class="detail-contact"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="plans-page" aria-label="My plans" hidden>
+        <div class="plans-shell">
+          <button class="back-to-search" type="button">
+            <span aria-hidden="true">&larr;</span>
+            Back to search
+          </button>
+          <div class="plans-heading">
+            <span>Smart contract protection</span>
+            <h1>Myplans</h1>
+            <p>
+              Track funds locked in escrow, per-service releases, refundable
+              unused balances, and every Web3 transaction record.
+            </p>
+          </div>
+          <div class="plans-list" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="finance-page" aria-label="Escrow-backed Merchant Finance" hidden>
+        <div class="finance-shell">
+          <section class="finance-hero">
+            <span>Merchant finance</span>
+            <h1>Escrow-backed Merchant Finance</h1>
+            <p>
+              Turn verified service transactions into merchant credit assets.
+            </p>
+            <p>
+              KAPT helps merchants use verified escrow transaction data,
+              service completion data, refund history, booking data, and
+              repeat-purchase data to build a credit profile for partner
+              lending institutions.
+            </p>
+          </section>
+
+          <section class="finance-note" aria-label="Finance positioning">
+            <strong>KAPT does not directly provide loans or use customer escrow funds for lending.</strong>
+            <p>
+              Financing offers are provided by partner lending institutions
+              based on verified transaction and fulfilment data. Users remain
+              protected because prepaid service funds stay locked in escrow
+              until services are completed or refunded.
+            </p>
+          </section>
+
+          <section class="merchant-demo-card" aria-label="Demo merchant financing profile">
+            <div>
+              <span class="finance-pill">Financing eligibility: Pre-qualified</span>
+              <h2>Lumi Beauty Studio</h2>
+              <p>
+                Lumi Beauty Studio is pre-qualified because it has strong
+                service completion records, low refund rate, stable escrow
+                releases, and high repeat-purchase activity.
+              </p>
+            </div>
+            <div class="merchant-demo-grid">
+              <div><span>Merchant wallet</span><code>0xB45a2C8a79E4dB8f2D1005A2E7c41B4d9382C8A1</code></div>
+              <div><span>Merchant Credit Score</span><strong>86 / 100</strong></div>
+              <div><span>Risk level</span><strong>Low</strong></div>
+              <div><span>Locked escrow balance</span><strong>50,000 USDT</strong></div>
+              <div><span>Service completion rate</span><strong>94%</strong></div>
+              <div><span>Refund rate</span><strong>3.2%</strong></div>
+              <div><span>Repeat purchase rate</span><strong>41%</strong></div>
+              <div><span>Eligible advance amount</span><strong>Up to 35,000 USDT</strong></div>
+            </div>
+          </section>
+
+          <section class="finance-grid" aria-label="Merchant credit and eligibility">
+            <article class="credit-score-card">
+              <div class="score-ring">
+                <span>Merchant Credit Score</span>
+                <strong>86</strong>
+                <small>/ 100</small>
+              </div>
+              <div>
+                <span class="finance-pill">Risk level: Low</span>
+                <h2>Score based on verified fulfilment quality</h2>
+                <div class="score-metrics">
+                  <div><span>Service completion rate</span><strong>94%</strong></div>
+                  <div><span>Refund rate</span><strong>3.2%</strong></div>
+                  <div><span>Repeat purchase rate</span><strong>41%</strong></div>
+                  <div><span>Booking cancellation rate</span><strong>5.8%</strong></div>
+                  <div><span>Average customer rating</span><strong>4.8 / 5</strong></div>
+                  <div><span>Escrow release reliability</span><strong>Strong</strong></div>
+                </div>
+                <ul class="score-basis">
+                  <li>Escrow transaction history</li>
+                  <li>Average package fulfilment speed</li>
+                  <li>Unused balance ratio</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="eligibility-card">
+              <span class="finance-pill">Financing eligibility: Pre-qualified</span>
+              <h2>Based on partner lending institution criteria</h2>
+              <div class="eligibility-grid">
+                <div><span>Estimated advance amount</span><strong>Up to 35,000 USDT</strong></div>
+                <div><span>Based on locked escrow balance</span><strong>50,000 USDT</strong></div>
+                <div><span>Suggested advance ratio</span><strong>Up to 70%</strong></div>
+                <div><span>Estimated financing fee</span><strong>3.5%–5.5%</strong></div>
+                <div><span>Repayment source</span><strong>Future escrow releases after confirmed services</strong></div>
+              </div>
+              <p>
+                Based on your verified escrow balance and fulfilment history,
+                partner lending institutions may provide early cash-flow support.
+              </p>
+            </article>
+          </section>
+
+          <section class="finance-section" aria-label="Partner lending institutions">
+            <div class="finance-section-heading">
+              <span>Partner network</span>
+              <h2>Partner Lending Institutions</h2>
+              <p>
+                Prototype partner profiles use placeholder names. KAPT does not
+                directly lend money to merchants.
+              </p>
+            </div>
+            <div class="partner-lenders">
+              <article data-offer-card="sme">
+                <span>Pre-qualified</span>
+                <h3>Licensed SME Finance Partner</h3>
+                <p>Provides working capital support for verified small service merchants.</p>
+                <div><b>Advance amount</b><strong>35,000 USDT</strong></div>
+                <div><b>Financing fee</b><strong>1.5%</strong></div>
+                <div><b>Term</b><strong>90 days</strong></div>
+                <div><b>Total repayment amount</b><strong>35,525 USDT</strong></div>
+                <div><b>Repayment source</b><strong>Future escrow releases after confirmed services</strong></div>
+                <div><b>Repayment routing</b><strong>70% to lender, 30% to merchant</strong></div>
+                <button type="button" data-apply-finance="sme">Apply for Advance</button>
+              </article>
+              <article data-offer-card="digital">
+                <span>Available</span>
+                <h3>Digital Merchant Credit Provider</h3>
+                <p>Uses transaction and fulfilment data to assess merchant credit strength.</p>
+                <div><b>Advance amount</b><strong>25,000 USDT</strong></div>
+                <div><b>Financing fee</b><strong>1.8%</strong></div>
+                <div><b>Term</b><strong>90 days</strong></div>
+                <div><b>Total repayment amount</b><strong>25,450 USDT</strong></div>
+                <div><b>Repayment source</b><strong>Future escrow releases after confirmed services</strong></div>
+                <div><b>Repayment routing</b><strong>65% to lender, 35% to merchant</strong></div>
+                <button type="button" data-apply-finance="digital">Apply for Advance</button>
+              </article>
+              <article data-offer-card="alternative">
+                <span>Available</span>
+                <h3>Alternative Business Financing Partner</h3>
+                <p>Offers flexible financing options for growing local service merchants.</p>
+                <div><b>Advance amount</b><strong>15,000 USDT</strong></div>
+                <div><b>Financing fee</b><strong>1.9%</strong></div>
+                <div><b>Term</b><strong>60 days</strong></div>
+                <div><b>Total repayment amount</b><strong>15,285 USDT</strong></div>
+                <div><b>Repayment source</b><strong>Future escrow releases after confirmed services</strong></div>
+                <div><b>Repayment routing</b><strong>60% to lender, 40% to merchant</strong></div>
+                <button type="button" data-apply-finance="alternative">Apply for Advance</button>
+              </article>
+            </div>
+          </section>
+
+          <section class="finance-section routing-section" aria-label="Smart contract repayment routing">
+            <div class="finance-section-heading">
+              <span>Smart contract routing</span>
+              <h2>Smart Contract Repayment Routing</h2>
+              <p>
+                Partner lenders are repaid only from completed-service escrow
+                releases. They cannot access unused customer escrow balances.
+                If the customer requests a refund for unused services, the
+                unused balance remains refundable to the customer.
+              </p>
+            </div>
+            <div class="routing-comparison">
+              <article>
+                <span>Without financing</span>
+                <strong>Service completed</strong>
+                <p>100 USDT released from escrow → 100 USDT paid to merchant</p>
+              </article>
+              <article>
+                <span>With financing</span>
+                <strong>Service completed</strong>
+                <p>100 USDT released from escrow → 70 USDT repaid to partner lender + 30 USDT paid to merchant</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="finance-section" aria-label="Merchant finance journey">
+            <div class="finance-section-heading">
+              <span>Merchant journey</span>
+              <h2>From prepaid service sales to credit assets</h2>
+            </div>
+            <div class="finance-journey">
+              <div><b>1</b><span>Merchant sells prepaid service plans on KAPT.</span></div>
+              <div><b>2</b><span>Customer payments are locked in escrow.</span></div>
+              <div><b>3</b><span>KAPT collects verified transaction, booking, fulfilment, refund, and repeat-purchase data.</span></div>
+              <div><b>4</b><span>KAPT generates a Merchant Credit Score.</span></div>
+              <div><b>5</b><span>Partner lending institutions review the merchant’s verified data.</span></div>
+              <div><b>6</b><span>Eligible merchants may receive early cash-flow support.</span></div>
+              <div><b>7</b><span>Future escrow releases after confirmed services can be used as the repayment source.</span></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="my-loans-page" aria-label="My Loans" hidden>
+        <div class="plans-shell">
+          <button class="back-to-finance" type="button">
+            <span aria-hidden="true">&larr;</span>
+            Back to finance
+          </button>
+          <div class="plans-heading">
+            <span>Merchant financing</span>
+            <h1>My Loans</h1>
+            <p>
+              Track active and historical partner financing records, smart
+              contract routing activation, funding transactions, and automated
+              repayment history.
+            </p>
+          </div>
+          <div class="loans-list" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="list-business-page" aria-label="List my business" hidden>
+        <div class="partner-hero">
+          <div class="partner-copy">
+            <span>Partner with KAPT</span>
+            <h1>You focus on clients. We help you find them.</h1>
+            <p>
+              Through smart-contract escrow, marketing, and access to a
+              high-intent customer base, KAPT helps businesses turn unfilled
+              spots into incremental revenue.
+            </p>
+          </div>
+
+          <div class="partner-images" aria-hidden="true">
+            <img src="assets/boxing-02.png" alt="" />
+            <img src="assets/pilates-06.png" alt="" />
+          </div>
+
+          <form class="partner-form">
+            <h2>Ready to start earning?</h2>
+            <p>Fill out the form below to learn what KAPT can do for your business.</p>
+
+            <label>
+              <span>Email*</span>
+              <input type="email" />
+            </label>
+
+            <div class="form-grid">
+              <label>
+                <span>First name*</span>
+                <input type="text" />
+              </label>
+              <label>
+                <span>Last name*</span>
+                <input type="text" />
+              </label>
+            </div>
+
+            <div class="form-grid">
+              <label>
+                <span>Business name*</span>
+                <input type="text" />
+              </label>
+              <label>
+                <span>Website or social media link*</span>
+                <input type="url" />
+              </label>
+            </div>
+
+            <label>
+              <span>Business type*</span>
+              <select>
+                <option>Please select</option>
+                <option>Pilates</option>
+                <option>Beauty</option>
+                <option>Fitness</option>
+                <option>Boxing</option>
+                <option>Hair Cut</option>
+              </select>
+            </label>
+
+            <label>
+              <span>What is your current booking &amp; POS system?*</span>
+              <select>
+                <option>Please select</option>
+                <option>Mindbody</option>
+                <option>Fresha</option>
+                <option>Square</option>
+                <option>Custom system</option>
+                <option>No system yet</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Location*</span>
+              <select>
+                <option>Please select</option>
+                <option>Hong Kong Island</option>
+                <option>Kowloon</option>
+                <option>New Territories</option>
+              </select>
+            </label>
+
+            <div class="phone-grid">
+              <label>
+                <span>Region*</span>
+                <select>
+                  <option>Hong Kong</option>
+                  <option>Singapore</option>
+                  <option>United States</option>
+                </select>
+              </label>
+              <label>
+                <span>Phone*</span>
+                <input type="tel" value="+852" />
+              </label>
+            </div>
+
+            <label class="consent-row">
+              <input type="checkbox" />
+              <span>
+                I agree to receive marketing and other communications from KAPT
+                and its affiliates.
+              </span>
+            </label>
+
+            <button type="button">Submit interest</button>
+          </form>
+        </div>
+      </section>
+
+      <div class="modal-backdrop web3-modal" hidden>
+        <section
+          class="web3-card"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="web3-modal-title"
+        >
+          <button class="modal-close" type="button" aria-label="Close modal">
+            &times;
+          </button>
+          <div class="web3-modal-content"></div>
+        </section>
+      </div>
+
+      <footer class="site-footer" aria-label="Footer navigation">
+        <div>
+          <h2>Company</h2>
+          <a href="#">About us</a>
+          <a href="#">Why studio fitness</a>
+          <a href="#">Careers</a>
+        </div>
+        <div>
+          <h2>Corporate wellness</h2>
+          <a href="#">Our program</a>
+          <a href="#">How it works</a>
+          <a href="#">Resource center</a>
+        </div>
+        <div>
+          <h2>Support</h2>
+          <a href="#">Contact us</a>
+          <a href="#">Help center</a>
+          <a href="#">Accessibility</a>
+        </div>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
